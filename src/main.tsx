@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import type { Root } from 'react-dom/client'
 import Map, { Layer, Marker, NavigationControl, Source } from 'react-map-gl/mapbox'
 import type { Map as MapboxMap } from 'mapbox-gl'
-import { Clock3, Globe2, MapPin, Play, Search, SlidersHorizontal, X } from 'lucide-react'
+import { Clock3, Globe2, MapPin, Pause, Play, Search, SlidersHorizontal, X } from 'lucide-react'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import './styles.css'
 import movieCatalog from './data/movieCatalog.json'
@@ -23,6 +23,8 @@ type Hotspot = {
   confidence: Confidence
   city?: string
   country?: string
+  imageUrl?: string
+  imageSourceUrl?: string
 }
 type SongMoment = {
   id: string
@@ -49,6 +51,11 @@ type MapMode = 'nyc' | 'world'
 
 type YouTubePlayer = {
   destroy: () => void
+  getCurrentTime: () => number
+  pauseVideo: () => void
+  playVideo: () => void
+  unMute: () => void
+  setVolume: (volume: number) => void
   seekTo: (seconds: number, allowSeekAhead: boolean) => void
 }
 
@@ -59,6 +66,7 @@ type YouTubePlayerApi = {
     events: {
       onReady: (event: { target: YouTubePlayer }) => void
       onError: (event: { data: number }) => void
+      onStateChange: (event: { data: number }) => void
     }
   }) => YouTubePlayer
 }
@@ -83,14 +91,18 @@ const loadYouTubeApi = () => {
   return youtubeApiPromise
 }
 
-const YouTubePlayerInstance = ({ videoId, start, title, playerRef, onBlocked }: {
+const YouTubePlayerInstance = ({ videoId, start, title, playerRef, onBlocked, onPlaybackChange, onReadyChange }: {
   videoId: string
   start: number
   title: string
   playerRef: MutableRefObject<YouTubePlayer | null>
   onBlocked: () => void
+  onPlaybackChange: (playing: boolean) => void
+  onReadyChange: (ready: boolean) => void
 }) => {
   const hostRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [playbackStatus, setPlaybackStatus] = useState(reduceMotion ? 'Video ready to play' : 'Starting video automatically')
 
   useEffect(() => {
     let disposed = false
@@ -104,16 +116,33 @@ const YouTubePlayerInstance = ({ videoId, start, title, playerRef, onBlocked }: 
         playerVars: {
           start,
           playsinline: 1,
-          controls: 1,
-          fs: 1,
           rel: 0,
+          autoplay: reduceMotion ? 0 : 1,
+          controls: reduceMotion ? 1 : 0,
+          disablekb: reduceMotion ? 0 : 1,
+          fs: reduceMotion ? 1 : 0,
+          iv_load_policy: 3,
           enablejsapi: 1,
           origin: window.location.origin,
         },
         events: {
-          onReady: (event) => { playerRef.current = event.target },
+          onReady: (event) => {
+            playerRef.current = event.target
+            onReadyChange(true)
+            if (!reduceMotion) {
+              event.target.setVolume(100)
+              event.target.unMute()
+              event.target.playVideo()
+            }
+          },
           onError: (event) => {
             if ([2, 5, 100, 101, 150, 153].includes(event.data)) onBlocked()
+          },
+          onStateChange: (event) => {
+            const playing = event.data === 1
+            if (playing) setPlaybackStatus('Video playing')
+            if (event.data === 2) setPlaybackStatus('Video paused')
+            if ([0, 1, 2, 5].includes(event.data)) onPlaybackChange(playing)
           },
         },
       })
@@ -121,18 +150,22 @@ const YouTubePlayerInstance = ({ videoId, start, title, playerRef, onBlocked }: 
     return () => {
       disposed = true
       if (playerRef.current === player) playerRef.current = null
+      onReadyChange(false)
+      onPlaybackChange(false)
       player?.destroy()
       hostRef.current?.replaceChildren()
     }
-  }, [videoId, start, playerRef, onBlocked])
+  }, [videoId, start, playerRef, onBlocked, onPlaybackChange, onReadyChange, reduceMotion])
 
-  return <div ref={hostRef} title={title} />
+  return <><div ref={hostRef} title={title} /><span className="sr-only" role="status" aria-live="polite">{playbackStatus}</span></>
 }
 
-const YouTubeScenePlayer = ({ song, hotspot, playerRef }: {
+const YouTubeScenePlayer = ({ song, hotspot, playerRef, onPlaybackChange, onReadyChange }: {
   song: SongMoment
   hotspot: Hotspot
   playerRef: MutableRefObject<YouTubePlayer | null>
+  onPlaybackChange: (playing: boolean) => void
+  onReadyChange: (ready: boolean) => void
 }) => {
   const candidates = useMemo(() => [...new Set([song.videoId, ...(song.videoCandidates || [])].filter(Boolean))], [song.videoId, song.videoCandidates])
   const [candidateIndex, setCandidateIndex] = useState(0)
@@ -148,8 +181,7 @@ const YouTubeScenePlayer = ({ song, hotspot, playerRef }: {
 
   if (!activeVideoId) return <div className="video-pending"><Play size={28} /><strong>Open this song on YouTube</strong></div>
   return <>
-    <YouTubePlayerInstance key={activeVideoId} videoId={activeVideoId} start={hotspot.start} title={`${song.songTitle} at ${hotspot.location}`} playerRef={playerRef} onBlocked={tryNextCandidate} />
-    {candidateIndex > 0 && !exhausted && <span className="alternate-video">Playing alternate upload {candidateIndex + 1}/{candidates.length}</span>}
+    <YouTubePlayerInstance key={activeVideoId} videoId={activeVideoId} start={hotspot.start} title={`${song.songTitle} at ${hotspot.location}`} playerRef={playerRef} onBlocked={tryNextCandidate} onPlaybackChange={onPlaybackChange} onReadyChange={onReadyChange} />
     {exhausted && <a className="video-error-fallback" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.songTitle} ${song.movie}`)}`} target="_blank" rel="noreferrer"><Play size={18} fill="currentColor" /> Open this song on YouTube</a>}
   </>
 }
@@ -281,10 +313,129 @@ const getSongArt = (song: SongMoment) => {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
+type LocationPhotoData = {
+  src: string
+  sourceLabel: string
+  sourceUrl?: string
+  isMapFallback?: boolean
+}
+
+const locationPhotoCache = new globalThis.Map<string, LocationPhotoData | null>()
+const locationPhotoRequests = new globalThis.Map<string, Promise<LocationPhotoData | null>>()
+const locationPhotoKey = (spot: Hotspot) => `${spot.location}|${spot.city || spot.neighborhood}|${spot.latitude}|${spot.longitude}`
+const normalizedWords = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter((word) => word.length > 2)
+
+const findLocationPhoto = async (spot: Hotspot): Promise<LocationPhotoData | null> => {
+  if (spot.imageUrl) return { src: spot.imageUrl, sourceLabel: 'Location photograph', sourceUrl: spot.imageSourceUrl }
+  const key = locationPhotoKey(spot)
+  if (locationPhotoCache.has(key)) return locationPhotoCache.get(key) ?? null
+  const pending = locationPhotoRequests.get(key)
+  if (pending) return pending
+
+  const request = (async () => {
+    try {
+      const context = [spot.city, spot.neighborhood, spot.country].filter(Boolean).join(' ')
+      const params = new URLSearchParams({
+        action: 'query',
+        format: 'json',
+        formatversion: '2',
+        generator: 'search',
+        gsrsearch: `\"${spot.location}\" ${context}`.trim(),
+        gsrnamespace: '0',
+        gsrlimit: '6',
+        prop: 'pageimages|pageterms',
+        piprop: 'thumbnail',
+        pithumbsize: '960',
+        pilimit: '6',
+        redirects: '1',
+        wbptterms: 'description',
+        origin: '*',
+      })
+      const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`)
+      if (!response.ok) throw new Error(`Wikipedia image lookup failed with ${response.status}`)
+      const data = await response.json() as { query?: { pages?: Array<{ pageid: number; title: string; index?: number; thumbnail?: { source: string }; terms?: { description?: string[] } }> } }
+      const locationWords = normalizedWords(spot.location)
+      const contextWords = normalizedWords(context)
+      const candidates = (data.query?.pages || []).filter((page) => page.thumbnail?.source).map((page) => {
+        const title = page.title.toLowerCase()
+        const description = page.terms?.description?.join(' ').toLowerCase() || ''
+        const locationScore = locationWords.reduce((score, word) => score + (title.includes(word) ? 5 : 0), 0)
+        const contextScore = contextWords.reduce((score, word) => score + (title.includes(word) || description.includes(word) ? 1 : 0), 0)
+        return { page, score: locationScore + contextScore - ((page.index || 1) - 1) * .25 }
+      }).sort((a, b) => b.score - a.score)
+      const best = candidates[0]
+      const minimumScore = locationWords.length > 1 ? Math.min(8, locationWords.length * 4) : 4
+      if (!best || best.score < minimumScore || !best.page.thumbnail) return null
+      return {
+        src: best.page.thumbnail.source.replace(/^http:/, 'https:'),
+        sourceLabel: 'Photo via Wikipedia',
+        sourceUrl: `https://en.wikipedia.org/?curid=${best.page.pageid}`,
+      }
+    } catch {
+      return null
+    }
+  })()
+
+  locationPhotoRequests.set(key, request)
+  const result = await request
+  locationPhotoRequests.delete(key)
+  locationPhotoCache.set(key, result)
+  return result
+}
+
+const getMapboxLocationImage = (spot: Hotspot): LocationPhotoData | null => {
+  const token = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN
+  if (!token) return null
+  const longitude = spot.longitude.toFixed(5)
+  const latitude = spot.latitude.toFixed(5)
+  return {
+    src: `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/${longitude},${latitude},15,0/720x450?access_token=${encodeURIComponent(token)}&logo=false&attribution=false`,
+    sourceLabel: 'Satellite location · © Mapbox © OpenStreetMap',
+    isMapFallback: true,
+  }
+}
+
+const LocationPhoto = ({ spot, color }: { spot: Hotspot; color: string }) => {
+  const key = locationPhotoKey(spot)
+  const fallback = useMemo(() => getMapboxLocationImage(spot), [key])
+  const [photo, setPhoto] = useState<LocationPhotoData | null>(() => locationPhotoCache.get(key) ?? null)
+  const [loading, setLoading] = useState(!locationPhotoCache.has(key))
+  const [imageFailed, setImageFailed] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    setPhoto(locationPhotoCache.get(key) ?? null)
+    setLoading(!locationPhotoCache.has(key))
+    setImageFailed(false)
+    findLocationPhoto(spot).then((result) => {
+      if (cancelled) return
+      setPhoto(result || fallback)
+      setLoading(false)
+    })
+    return () => { cancelled = true }
+  }, [key, fallback, spot])
+
+  const handleImageError = () => {
+    if (photo && !photo.isMapFallback && fallback) {
+      setPhoto(fallback)
+      return
+    }
+    setImageFailed(true)
+  }
+
+  return <figure className={`location-photo ${loading ? 'is-loading' : ''}`} style={{ '--scene-color': color } as React.CSSProperties}>
+    {photo && !imageFailed ? <img src={photo.src} alt={`${spot.location} in ${spot.city || spot.neighborhood}`} loading="lazy" decoding="async" onError={handleImageError} /> : <div className="location-photo-placeholder" role="img" aria-label={`Map preview for ${spot.location}`}><MapPin size={24} /><span>{loading ? 'Finding location photo…' : spot.location}</span></div>}
+    <figcaption><span>{loading ? 'Locating imagery…' : photo?.sourceLabel || 'Location preview'}</span>{photo?.sourceUrl && <a href={photo.sourceUrl} target="_blank" rel="noreferrer">View source</a>}</figcaption>
+  </figure>
+}
+
 function App() {
   const scenePlayerRef = useRef<YouTubePlayer | null>(null)
+  const closeTimerRef = useRef<number | null>(null)
+  const lastMapTriggerRef = useRef<HTMLElement | null>(null)
   const [mode, setMode] = useState<MapMode>('nyc')
   const [selected, setSelected] = useState<SongMoment | null>(null)
+  const [panelClosing, setPanelClosing] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const [query, setQuery] = useState('')
   const [film, setFilm] = useState('All films')
@@ -292,6 +443,8 @@ function App() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [zoom, setZoom] = useState(11.72)
   const [currentTime, setCurrentTime] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [isPlayerReady, setIsPlayerReady] = useState(false)
 
   const activeSongs = mode === 'nyc' ? songs : allWorldSongs
   const filmOptions = useMemo(() => mode === 'world'
@@ -315,21 +468,60 @@ function App() {
     geometry: { type: 'LineString' as const, coordinates: selected.hotspots.map((spot) => [spot.longitude, spot.latitude]) },
   } : null
 
-  const focusHotspot = (song: SongMoment, index: number) => {
+  const focusHotspot = (song: SongMoment, index: number, trigger?: HTMLElement) => {
+    if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = null
+    if (trigger) lastMapTriggerRef.current = trigger
+    setPanelClosing(false)
     setSelected(song)
     setActiveIndex(index)
     setCurrentTime(song.hotspots[index].start)
+    setIsPlaying(false)
+    setIsPlayerReady(false)
   }
+
+  const closeDetails = useCallback(() => {
+    if (!selected || panelClosing) return
+    setPanelClosing(true)
+    lastMapTriggerRef.current?.focus({ preventScroll: true })
+    const closeDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 210
+    closeTimerRef.current = window.setTimeout(() => {
+      setSelected(null)
+      setActiveIndex(0)
+      setCurrentTime(0)
+      setIsPlaying(false)
+      setIsPlayerReady(false)
+      setPanelClosing(false)
+      closeTimerRef.current = null
+    }, closeDelay)
+  }, [selected, panelClosing])
+
+  useEffect(() => () => {
+    if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current)
+  }, [])
+
+  useEffect(() => {
+    if (!selected) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeDetails()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selected, closeDetails])
 
   const switchMode = (nextMode: MapMode) => {
     if (nextMode === mode) return
+    if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current)
     setMode(nextMode)
     setSelected(null)
+    setPanelClosing(false)
     setActiveIndex(0)
     setFilm('All films')
     setCountry('All countries')
     setFiltersOpen(false)
     setCurrentTime(0)
+    setIsPlaying(false)
+    setIsPlayerReady(false)
     setZoom(nextMode === 'nyc' ? 11.72 : 1.05)
   }
 
@@ -337,6 +529,24 @@ function App() {
     setCurrentTime(seconds)
     scenePlayerRef.current?.seekTo(seconds, true)
   }
+
+  const togglePlayback = () => {
+    const player = scenePlayerRef.current
+    if (!player) return
+    if (isPlaying) player.pauseVideo()
+    else player.playVideo()
+  }
+
+  useEffect(() => {
+    if (!isPlaying) return
+    const syncTime = () => {
+      const time = scenePlayerRef.current?.getCurrentTime()
+      if (typeof time === 'number' && Number.isFinite(time)) setCurrentTime(time)
+    }
+    syncTime()
+    const interval = window.setInterval(syncTime, 250)
+    return () => window.clearInterval(interval)
+  }, [isPlaying])
 
   const isWorld = mode === 'world'
   const selectedFilmLabel = filmOptions.find((option) => option.value === film)?.label ?? film
@@ -355,9 +565,9 @@ function App() {
         {filtered.map((song) => {
           const spot = song.hotspots[0]
           const isSelected = selected?.id === song.id
-          return <Marker key={song.id} longitude={spot.longitude} latitude={spot.latitude} anchor="bottom" offset={isSelected ? undefined : song.markerOffset}><button className={`song-pin ${isSelected ? 'active' : ''} ${selected && !isSelected ? 'dimmed' : ''}`} style={{ '--pin': song.color, '--zoom-scale': markerScale } as React.CSSProperties} onClick={() => focusHotspot(song, 0)} aria-label={`Explore ${song.songTitle} at ${spot.location}`}><span>{song.songTitle}</span><img src={getSongArt(song)} alt="" />{song.hotspots.length > 1 && <small>{song.hotspots.length} stops</small>}</button></Marker>
+          return <Marker key={song.id} longitude={spot.longitude} latitude={spot.latitude} anchor="bottom" offset={isSelected ? undefined : song.markerOffset}><button className={`song-pin ${isSelected ? 'active' : ''} ${selected && !isSelected ? 'dimmed' : ''}`} style={{ '--pin': song.color, '--zoom-scale': markerScale } as React.CSSProperties} onClick={(event) => focusHotspot(song, 0, event.currentTarget)} aria-label={`Explore ${song.songTitle} at ${spot.location}`}><span>{song.songTitle}</span><img src={getSongArt(song)} alt="" />{song.hotspots.length > 1 && <small>{song.hotspots.length} stops</small>}</button></Marker>
         })}
-        {selected?.hotspots.map((spot, index) => index > 0 && <Marker key={spot.id} longitude={spot.longitude} latitude={spot.latitude}><button className={`route-node ${activeIndex === index ? 'active' : ''}`} style={{ '--pin': selected.color, '--zoom-scale': markerScale } as React.CSSProperties} onClick={() => focusHotspot(selected, index)} aria-label={`Jump to ${spot.location} at ${formatTime(spot.start)}`}>{index + 1}<span>{spot.location}</span></button></Marker>)}
+        {selected?.hotspots.map((spot, index) => index > 0 && <Marker key={spot.id} longitude={spot.longitude} latitude={spot.latitude}><button className={`route-node ${activeIndex === index ? 'active' : ''}`} style={{ '--pin': selected.color, '--zoom-scale': markerScale } as React.CSSProperties} onClick={(event) => focusHotspot(selected, index, event.currentTarget)} aria-label={`Jump to ${spot.location} at ${formatTime(spot.start)}`}>{index + 1}<span>{spot.location}</span></button></Marker>)}
       </Map></div>
 
       <header className="topbar"><a className="brand" href="#top" aria-label="Bollywood Was Here"><span className="brand-mark">BW</span><span>Bollywood<br /><em>{isWorld ? 'World Atlas' : 'Was Here'}</em></span></a></header>
@@ -373,17 +583,18 @@ function App() {
       <div className="map-attribution">© Mapbox © OpenStreetMap</div>
     </section>
 
-    {selected && activeHotspot && <aside id="details" className="detail-panel" aria-live="polite">
+    {selected && activeHotspot && <aside id="details" className={`detail-panel ${panelClosing ? 'is-closing' : ''}`} aria-live="polite" aria-labelledby="detail-title" aria-hidden={panelClosing || undefined}>
+      <div className="detail-content" key={selected.id}>
       <header className="detail-top">
         <img className="detail-art" src={getSongArt(selected)} alt={`${selected.songTitle} artwork`} />
-        <div className="detail-heading"><span className="eyebrow">{selected.movie} · {selected.year}</span><h1>{selected.songTitle}</h1><p>{selected.actors}</p></div>
-        <button className="close" onClick={() => setSelected(null)} aria-label="Close song details"><X size={18} strokeWidth={2.4} /></button>
+        <div className="detail-heading"><span className="eyebrow">{selected.movie} · {selected.year}</span><h1 id="detail-title">{selected.songTitle}</h1><p>{selected.actors}</p></div>
+        <button className="close" onClick={closeDetails} aria-label="Close song details"><X size={18} strokeWidth={2.4} /></button>
       </header>
 
       <div className="video-wrap">
-        <div className="video-frame">{selected.videoId ? <YouTubeScenePlayer key={`${selected.id}-${activeHotspot.id}`} song={selected} hotspot={activeHotspot} playerRef={scenePlayerRef} /> : <div className="video-pending"><Play size={28} /><strong>Open this song on YouTube</strong>{selected.youtubeUrl && <a href={selected.youtubeUrl} target="_blank" rel="noreferrer">Watch and listen</a>}</div>}</div>
+        <div className="video-frame">{selected.videoId ? <YouTubeScenePlayer key={`${selected.id}-${activeHotspot.id}`} song={selected} hotspot={activeHotspot} playerRef={scenePlayerRef} onPlaybackChange={setIsPlaying} onReadyChange={setIsPlayerReady} /> : <div className="video-pending"><Play size={28} /><strong>Open this song on YouTube</strong>{selected.youtubeUrl && <a href={selected.youtubeUrl} target="_blank" rel="noreferrer">Watch and listen</a>}</div>}</div>
         <div className="now-playing">
-          <div className="playback-row"><span className="pulse" /><div><small>YOUTUBE VIDEO · SCENE START {formatTime(activeHotspot.start)}</small><b>{activeHotspot.location}</b></div>{selected.youtubeUrl && <a className="youtube-fallback" href={selected.youtubeUrl} target="_blank" rel="noreferrer">Open on YouTube ↗</a>}</div>
+          <div className="now-playing-head"><div className="playback-row"><span className={`pulse ${isPlaying ? '' : 'paused'}`} /><div><small>{isPlaying ? 'PLAYING' : isPlayerReady ? 'PAUSED' : 'LOADING VIDEO'} · SCENE START {formatTime(activeHotspot.start)}</small><b>{activeHotspot.location}</b></div></div><button className="playback-toggle" type="button" onClick={togglePlayback} disabled={!isPlayerReady} aria-label={`${isPlaying ? 'Pause' : 'Play'} ${selected.songTitle}`} aria-pressed={isPlaying}>{isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}</button></div>
           {selected.duration > 0 ? <label className="scrubber"><span>{formatTime(currentTime)}</span><input type="range" min="0" max={selected.duration} step="1" value={currentTime} onChange={(event) => seekVideo(Number(event.target.value))} aria-label={`Seek through ${selected.songTitle}`} aria-valuetext={`${formatTime(currentTime)} of ${formatTime(selected.duration)}`} style={{ '--progress': `${(currentTime / selected.duration) * 100}%` } as React.CSSProperties} /><span>{formatTime(selected.duration)}</span></label> : <div className="timing-pending">Use the YouTube controls to play and seek through the full video.</div>}
         </div>
       </div>
@@ -395,6 +606,7 @@ function App() {
 
       <article className="moment-info">
         <div className="location-title"><div><span className="eyebrow"><MapPin size={13} /> {activeHotspot.neighborhood}</span><h2>{activeHotspot.location}</h2></div><span className="confidence">{activeHotspot.confidence}</span></div>
+        <LocationPhoto key={activeHotspot.id} spot={activeHotspot} color={selected.color} />
         <p>{activeHotspot.note}</p>
         <p className="overview">{selected.overview}</p>
         <a className="research-link" href={selected.sourceUrl} target="_blank" rel="noreferrer">Location research · {selected.sourceLabel}</a>
@@ -402,6 +614,7 @@ function App() {
 
       {selected.spotifyTrackId && <div className="spotify-player"><span>LISTEN ON SPOTIFY</span><iframe title={`${selected.songTitle} on Spotify`} src={`https://open.spotify.com/embed/track/${selected.spotifyTrackId}?utm_source=generator&theme=0`} width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" /></div>}
       <footer>Movie imagery and metadata are attributed to their respective services. Independent fan discovery project.</footer>
+      </div>
     </aside>}
   </main>
 }
