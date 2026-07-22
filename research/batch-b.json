@@ -1,0 +1,314 @@
+[
+  {
+    "id": "veer-zaara-do-pal",
+    "movie": "Veer-Zaara",
+    "year": 2004,
+    "songTitle": "Do Pal",
+    "actors": "Shah Rukh Khan · Preity Zinta",
+    "overview": "Veer and Zaara say goodbye at Attari railway station; Filmapia identifies the station as the real filming location for the song sequence.",
+    "color": "#D95C5C",
+    "videoId": "HPsxxBhv9kc",
+    "duration": 254,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/HPsxxBhv9kc/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/HPsxxBhv9kc/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/veer-zaara",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "veer-zaara-do-pal-attari",
+        "location": "Attari Railway Station",
+        "neighborhood": "Amritsar district",
+        "city": "Attari",
+        "country": "India",
+        "start": 0,
+        "longitude": 74.6066213,
+        "latitude": 31.5945497,
+        "note": "Filmapia identifies Attari Railway Station as the farewell location in ‘Do Pal’. Exact in-video timestamp has not been independently verified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "veer-zaara-main-yahaan-hoon",
+    "movie": "Veer-Zaara",
+    "year": 2004,
+    "songTitle": "Main Yahaan Hoon",
+    "actors": "Shah Rukh Khan · Preity Zinta",
+    "overview": "Pataudi Palace stands in for Zaara’s home and appears in the song commonly identified by its ‘Jaanam dekh lo’ refrain.",
+    "color": "#E58A4B",
+    "videoId": "_eWOXgrQW9g",
+    "duration": 302,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/_eWOXgrQW9g/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/_eWOXgrQW9g/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/veer-zaara",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "veer-zaara-main-yahaan-hoon-pataudi",
+        "location": "Pataudi Palace",
+        "neighborhood": "Pataudi",
+        "city": "Gurugram",
+        "country": "India",
+        "start": 0,
+        "longitude": 76.7827325,
+        "latitude": 28.3197743,
+        "note": "Filmapia identifies Pataudi Palace as Zaara’s mansion and the filming place for the ‘Jaanam dekh lo’ passage of ‘Main Yahaan Hoon’. Exact timestamp is unverified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "my-name-is-khan-sajdaa",
+    "movie": "My Name Is Khan",
+    "year": 2010,
+    "songTitle": "Sajdaa",
+    "actors": "Shah Rukh Khan · Kajol",
+    "overview": "Rizvan and Mandira’s wedding passage was filmed at San Francisco’s Palace of Fine Arts.",
+    "color": "#3E8E7E",
+    "videoId": "3rPEWcY6Oww",
+    "duration": 298,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/3rPEWcY6Oww/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/3rPEWcY6Oww/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/my-name-is-khan",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "my-name-is-khan-sajdaa-palace-fine-arts",
+        "location": "Palace of Fine Arts",
+        "neighborhood": "Marina District",
+        "city": "San Francisco",
+        "country": "United States",
+        "start": 0,
+        "longitude": -122.4484029,
+        "latitude": 37.8029186,
+        "note": "Filmapia identifies the Palace of Fine Arts as the wedding location shown with ‘Sajdaa’. Exact timestamp is unverified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "dil-se-chaiyya-chaiyya",
+    "movie": "Dil Se..",
+    "year": 1998,
+    "songTitle": "Chaiyya Chaiyya",
+    "actors": "Shah Rukh Khan · Malaika Arora",
+    "overview": "The song was filmed on top of a moving train on the Nilgiri Mountain Railway; the Coonoor station pin is a route anchor for the railway rather than a claimed frame-level position.",
+    "color": "#C64B36",
+    "videoId": "0v1It89cKxY",
+    "duration": 0,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/0v1It89cKxY/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/0v1It89cKxY/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/dil-se",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "dil-se-chaiyya-nilgiri-railway",
+        "location": "Nilgiri Mountain Railway",
+        "neighborhood": "Coonoor station route anchor",
+        "city": "Coonoor",
+        "country": "India",
+        "start": 0,
+        "longitude": 76.7912914,
+        "latitude": 11.3442354,
+        "note": "Filmapia confirms filming atop the Nilgiri train. This pin anchors the moving railway sequence at Coonoor station and does not assert that the station itself is visible. Exact timestamp and official-video duration remain unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "dil-se-satrangi-re",
+    "movie": "Dil Se..",
+    "year": 1998,
+    "songTitle": "Satrangi Re",
+    "actors": "Shah Rukh Khan · Manisha Koirala",
+    "overview": "The dreamlike song crosses multiple Ladakh landmarks, including Thiksey Monastery, Basgo ruins and Pangong Lake.",
+    "color": "#7358B8",
+    "videoId": "OClXVLsI4jM",
+    "duration": 448,
+    "spotifyTrackId": "6WDMIQH84TwkgtpxgPFC2K",
+    "posterUrl": "https://i.ytimg.com/vi/OClXVLsI4jM/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/OClXVLsI4jM/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/dil-se",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "dil-se-satrangi-thiksey",
+        "location": "Thiksey Monastery",
+        "neighborhood": "Thiksey",
+        "city": "Leh district",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.6667387,
+        "latitude": 34.0565625,
+        "note": "Filmapia explicitly identifies Thiksey Gompa in ‘Satrangi Re’. Exact timestamp is unverified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      },
+      {
+        "id": "dil-se-satrangi-basgo",
+        "location": "Basgo Gompa and ruins",
+        "neighborhood": "Basgo",
+        "city": "Leh district",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.2765768,
+        "latitude": 34.2243449,
+        "note": "Filmapia explicitly identifies the Basgo Gompa ruins in ‘Satrangi Re’. Exact timestamp is unverified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      },
+      {
+        "id": "dil-se-satrangi-pangong",
+        "location": "Pangong Lake",
+        "neighborhood": "Spangmik shore anchor",
+        "city": "Leh district",
+        "country": "India",
+        "start": 0,
+        "longitude": 78.4573431,
+        "latitude": 33.9076911,
+        "note": "Filmapia identifies Pangong Lake in ‘Satrangi Re’. The pin uses Spangmik as an Indian-shore map anchor; the precise camera position and timestamp are unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "dil-se-jiya-jale",
+    "movie": "Dil Se..",
+    "year": 1998,
+    "songTitle": "Jiya Jale",
+    "actors": "Shah Rukh Khan · Preity Zinta",
+    "overview": "The song moves through Kerala landscapes, with verified passages at Periyar Lake in Thekkady and Athirappilly Falls.",
+    "color": "#2D8B57",
+    "videoId": "M-2nlaOQQSQ",
+    "duration": 262,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/M-2nlaOQQSQ/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/M-2nlaOQQSQ/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/dil-se",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "dil-se-jiya-jale-thekkady",
+        "location": "Periyar Lake",
+        "neighborhood": "Thekkady",
+        "city": "Idukki district",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.1998501,
+        "latitude": 9.5407351,
+        "note": "Filmapia identifies Thekkady as a ‘Jiya Jale’ filming area; Periyar Lake is used as the named local map anchor. Exact timestamp is unverified.",
+        "confidence": "Visible landmark"
+      },
+      {
+        "id": "dil-se-jiya-jale-athirappilly",
+        "location": "Athirappilly Falls",
+        "neighborhood": "Athirappilly",
+        "city": "Thrissur district",
+        "country": "India",
+        "start": 0,
+        "longitude": 76.5691181,
+        "latitude": 10.2847989,
+        "note": "Filmapia explicitly identifies Athirappilly Falls in ‘Jiya Jale’. Exact timestamp is unverified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "barfi-main-kya-karoon",
+    "movie": "Barfi!",
+    "year": 2012,
+    "songTitle": "Main Kya Karoon",
+    "actors": "Ranbir Kapoor · Ileana D'Cruz",
+    "overview": "Barfi’s courtship montage moves between Ooty’s pine landscape, Darjeeling’s Chowrasta and the Darjeeling Himalayan Railway.",
+    "color": "#D39B2A",
+    "videoId": "wqQ6BF50AT4",
+    "duration": 148,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/wqQ6BF50AT4/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/wqQ6BF50AT4/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/barfi",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "barfi-main-kya-karoon-ooty",
+        "location": "Ooty Pine Forest shooting area",
+        "neighborhood": "Ooty–Pykara road",
+        "city": "Ooty",
+        "country": "India",
+        "start": 0,
+        "longitude": 76.62287,
+        "latitude": 11.44281,
+        "note": "Filmapia identifies the Ooty Pine Forest for this song. The pin uses the mapped Ooty shooting-area attraction; exact frame position and timestamp are unverified.",
+        "confidence": "Confirmed landmark"
+      },
+      {
+        "id": "barfi-main-kya-karoon-chowrasta",
+        "location": "Chowrasta",
+        "neighborhood": "Darjeeling Mall",
+        "city": "Darjeeling",
+        "country": "India",
+        "start": 0,
+        "longitude": 88.267737,
+        "latitude": 27.0446884,
+        "note": "Filmapia identifies a café at Darjeeling square during the song; Chowrasta is the named square map anchor. Exact café and timestamp are unverified.",
+        "confidence": "Visible landmark"
+      },
+      {
+        "id": "barfi-main-kya-karoon-toy-train",
+        "location": "Darjeeling Himalayan Railway",
+        "neighborhood": "Ghoom station route anchor",
+        "city": "Darjeeling",
+        "country": "India",
+        "start": 0,
+        "longitude": 88.2535736,
+        "latitude": 27.0083631,
+        "note": "Filmapia confirms the Darjeeling toy train in the song. Ghoom station is a route anchor, not a claim that the station is visible in the exact shot. Timestamp is unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "barfi-aashiyan",
+    "movie": "Barfi!",
+    "year": 2012,
+    "songTitle": "Aashiyan",
+    "actors": "Ranbir Kapoor · Priyanka Chopra",
+    "overview": "The song’s travel montage includes the Howrah Bridge in Kolkata and forest landscapes near Sukna and Mahananda Wildlife Sanctuary.",
+    "color": "#4A7EBB",
+    "videoId": "4RBIwnM0ulk",
+    "duration": 126,
+    "spotifyTrackId": "",
+    "posterUrl": "https://i.ytimg.com/vi/4RBIwnM0ulk/hqdefault.jpg",
+    "artUrl": "https://i.ytimg.com/vi/4RBIwnM0ulk/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/barfi",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "barfi-aashiyan-howrah",
+        "location": "Howrah Bridge",
+        "neighborhood": "Hooghly River",
+        "city": "Kolkata",
+        "country": "India",
+        "start": 0,
+        "longitude": 88.3469761,
+        "latitude": 22.5850528,
+        "note": "Filmapia explicitly identifies the Howrah Bridge in ‘Aashiyan’. Exact timestamp is unverified; playback starts at 0:00.",
+        "confidence": "Confirmed landmark"
+      },
+      {
+        "id": "barfi-aashiyan-sukna",
+        "location": "Mahananda Wildlife Sanctuary",
+        "neighborhood": "Sukna reserve forest area",
+        "city": "Siliguri",
+        "country": "India",
+        "start": 0,
+        "longitude": 88.4125,
+        "latitude": 26.8595,
+        "note": "Filmapia identifies Sukna Reserve Forest near Mahananda Wildlife Sanctuary in ‘Aashiyan’. The pin uses the sanctuary’s published central coordinates; exact camera position and timestamp are unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  }
+]

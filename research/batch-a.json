@@ -1,0 +1,344 @@
+[
+  {
+    "id": "ddlj-tujhe-dekha-to",
+    "movie": "Dilwale Dulhania Le Jayenge",
+    "year": 1995,
+    "songTitle": "Tujhe Dekha To",
+    "actors": ["Shah Rukh Khan", "Kajol"],
+    "overview": "The Swiss passage of the song includes Saanen, whose village streets and bridge appear among the filmed locations.",
+    "color": "#D946EF",
+    "videoId": "cNV5hLSa9H8",
+    "duration": 0,
+    "spotifyTrackId": "4SvP7qAGSZxkHIgyLAWgUk",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/cNV5hLSa9H8/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/dilwale-dulhania-le-jayenge",
+    "sourceLabel": "Filmapia — Dilwale Dulhania Le Jayenge filming locations",
+    "hotspots": [
+      {
+        "id": "ddlj-saanen",
+        "location": "Saanen",
+        "neighborhood": "",
+        "city": "Saanen",
+        "country": "Switzerland",
+        "start": 0,
+        "longitude": 7.266389,
+        "latitude": 46.483056,
+        "note": "Filmapia identifies Saanen and its bridge in the song. Pin uses the Wikidata coordinate for Saanen; the exact cut timestamp has not yet been verified against this upload.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "znmd-senorita",
+    "movie": "Zindagi Na Milegi Dobara",
+    "year": 2011,
+    "songTitle": "Senorita",
+    "actors": ["Hrithik Roshan", "Farhan Akhtar", "Abhay Deol"],
+    "overview": "The trio's street performance was filmed in Alájar, including the square in front of Bar El Parque.",
+    "color": "#F59E0B",
+    "videoId": "yDv0WSgXJVg",
+    "duration": 0,
+    "spotifyTrackId": "2uZWmDgm82ZH1YcR0ad2p1",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/yDv0WSgXJVg/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/zindagi-na-milegi-dobara",
+    "sourceLabel": "Filmapia — Zindagi Na Milegi Dobara filming locations",
+    "hotspots": [
+      {
+        "id": "znmd-alajar",
+        "location": "Bar El Parque / Alájar square",
+        "neighborhood": "",
+        "city": "Alájar",
+        "country": "Spain",
+        "start": 0,
+        "longitude": -6.665,
+        "latitude": 37.874722,
+        "note": "The filming location in Alájar is confirmed; the point uses the Wikidata town coordinate because a reliable door-level coordinate for the historic bar was not found. Exact cut timestamp is unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "lagaan-o-rey-chhori",
+    "movie": "Lagaan",
+    "year": 2001,
+    "songTitle": "O Rey Chhori",
+    "actors": ["Aamir Khan", "Gracy Singh", "Rachel Shelley"],
+    "overview": "The village-and-hill sequence was filmed around Jam Kunaria, the Kutch village used to create Champaner.",
+    "color": "#C2410C",
+    "videoId": "3PIKesjmQTs",
+    "duration": 0,
+    "spotifyTrackId": "",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/3PIKesjmQTs/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/lagaan",
+    "sourceLabel": "Filmapia — Lagaan filming locations",
+    "hotspots": [
+      {
+        "id": "lagaan-jam-kunaria",
+        "location": "Jam Kunaria village",
+        "neighborhood": "Kutch",
+        "city": "Bhuj",
+        "country": "India",
+        "start": 0,
+        "longitude": 69.88613,
+        "latitude": 23.82756,
+        "note": "Filmapia places the song's Champaner hill sequence in Jam Kunaria near Bhuj. Exact hill and cut timestamp remain to be matched to the selected upload.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "k3g-bole-chudiyan",
+    "movie": "Kabhi Khushi Kabhie Gham",
+    "year": 2001,
+    "songTitle": "Bole Chudiyan",
+    "actors": ["Amitabh Bachchan", "Jaya Bachchan", "Shah Rukh Khan", "Kajol", "Hrithik Roshan", "Kareena Kapoor"],
+    "overview": "The large family dance sequence was filmed at Waddesdon Manor in Buckinghamshire.",
+    "color": "#EC4899",
+    "videoId": "IBvg3WeqP1U",
+    "duration": 0,
+    "spotifyTrackId": "1uzkWkIaWaxzHJgJ4Fy5rO",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/IBvg3WeqP1U/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/kabhi-khushi-kabhie-gham",
+    "sourceLabel": "Filmapia — Kabhi Khushi Kabhie Gham filming locations",
+    "hotspots": [
+      {
+        "id": "k3g-waddesdon-manor",
+        "location": "Waddesdon Manor",
+        "neighborhood": "Buckinghamshire",
+        "city": "Waddesdon",
+        "country": "United Kingdom",
+        "start": 0,
+        "longitude": -0.937269,
+        "latitude": 51.842431,
+        "note": "Waddesdon Manor is identified as the Bole Chudiyan location. Exact cut timestamp has not yet been verified against the official upload.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "yjhd-kabira",
+    "movie": "Yeh Jawaani Hai Deewani",
+    "year": 2013,
+    "songTitle": "Kabira",
+    "actors": ["Ranbir Kapoor", "Deepika Padukone"],
+    "overview": "Part of Kabira's Paris passage was filmed along Rue Mouffetard in the Latin Quarter.",
+    "color": "#14B8A6",
+    "videoId": "jHNNMj5bNQw",
+    "duration": 0,
+    "spotifyTrackId": "05DHVCpqkebBekcC1HfOvI",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/jHNNMj5bNQw/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/yeh-jawaani-hai-deewani",
+    "sourceLabel": "Filmapia — Yeh Jawaani Hai Deewani filming locations",
+    "hotspots": [
+      {
+        "id": "yjhd-rue-mouffetard",
+        "location": "Rue Mouffetard",
+        "neighborhood": "5th arrondissement",
+        "city": "Paris",
+        "country": "France",
+        "start": 0,
+        "longitude": 2.349719,
+        "latitude": 48.841939,
+        "note": "Filmapia identifies Rue Mouffetard in Kabira. Pin is the Wikidata street coordinate; exact storefront and cut timestamp remain unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "rockstar-kun-faya-kun",
+    "movie": "Rockstar",
+    "year": 2011,
+    "songTitle": "Kun Faya Kun",
+    "actors": ["Ranbir Kapoor"],
+    "overview": "The devotional performance was filmed at the Nizamuddin Dargah complex in Delhi.",
+    "color": "#7C3AED",
+    "videoId": "T94PHkuydcw",
+    "duration": 0,
+    "spotifyTrackId": "3ggtx1YlN8UkqgJWtIFz4Q",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/T94PHkuydcw/hqdefault.jpg",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/rockstar",
+    "sourceLabel": "Filmapia — Rockstar filming locations",
+    "hotspots": [
+      {
+        "id": "rockstar-nizamuddin-dargah",
+        "location": "Nizamuddin Dargah",
+        "neighborhood": "Nizamuddin West",
+        "city": "Delhi",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.24197,
+        "latitude": 28.5914,
+        "note": "The dargah is explicitly identified as the Kun Faya Kun filming site. Exact cut timestamp is unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "jab-we-met-yeh-ishq-hai",
+    "movie": "Jab We Met",
+    "year": 2007,
+    "songTitle": "Yeh Ishq Hai",
+    "actors": ["Shahid Kapoor", "Kareena Kapoor"],
+    "overview": "The Himalayan dance montage uses both Naggar Castle and the high-altitude landscape at Rohtang Pass.",
+    "color": "#F97316",
+    "videoId": "",
+    "duration": 0,
+    "spotifyTrackId": "",
+    "posterUrl": "",
+    "artUrl": "",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/jab-we-met",
+    "sourceLabel": "Filmapia — Jab We Met filming locations",
+    "hotspots": [
+      {
+        "id": "jab-we-met-naggar-castle",
+        "location": "Naggar Castle",
+        "neighborhood": "Kullu Valley",
+        "city": "Naggar",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.165,
+        "latitude": 32.112,
+        "note": "Naggar Castle is identified as one of the Yeh Ishq Hai locations. No verified embeddable official upload or cut timestamp was captured in this pass.",
+        "confidence": "Confirmed landmark"
+      },
+      {
+        "id": "jab-we-met-rohtang-pass",
+        "location": "Rohtang Pass",
+        "neighborhood": "Pir Panjal Range",
+        "city": "Manali",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.24719,
+        "latitude": 32.371553,
+        "note": "Rohtang Pass is also identified in the song. Point uses the GeoNames pass coordinate; exact cut timestamp is unverified.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "dil-chahta-hai-jaane-kyon",
+    "movie": "Dil Chahta Hai",
+    "year": 2001,
+    "songTitle": "Jaane Kyon Log",
+    "actors": ["Aamir Khan", "Preity Zinta"],
+    "overview": "The Sydney sequence uses the Sydney Harbour Bridge as a prominent real-world backdrop.",
+    "color": "#0EA5E9",
+    "videoId": "",
+    "duration": 0,
+    "spotifyTrackId": "2NouPVwXUlBF0wDm5bpAbp",
+    "posterUrl": "",
+    "artUrl": "",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/dil-chahta-hai",
+    "sourceLabel": "Filmapia — Dil Chahta Hai filming locations",
+    "hotspots": [
+      {
+        "id": "dch-sydney-harbour-bridge",
+        "location": "Sydney Harbour Bridge",
+        "neighborhood": "Sydney Harbour",
+        "city": "Sydney",
+        "country": "Australia",
+        "start": 0,
+        "longitude": 151.210694,
+        "latitude": -33.852194,
+        "note": "Filmapia associates the bridge with Jaane Kyon Log. No verified embeddable official upload or cut timestamp was captured in this pass.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "rang-de-basanti-khoon-chala",
+    "movie": "Rang De Basanti",
+    "year": 2006,
+    "songTitle": "Khoon Chala",
+    "actors": ["Aamir Khan", "Siddharth", "Sharman Joshi", "Kunal Kapoor", "Soha Ali Khan", "Alice Patten"],
+    "overview": "The silent protest passage was staged at India Gate in New Delhi.",
+    "color": "#DC2626",
+    "videoId": "",
+    "duration": 0,
+    "spotifyTrackId": "",
+    "posterUrl": "",
+    "artUrl": "",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/rang-de-basanti",
+    "sourceLabel": "Filmapia — Rang De Basanti filming locations",
+    "hotspots": [
+      {
+        "id": "rdb-india-gate",
+        "location": "India Gate",
+        "neighborhood": "Kartavya Path",
+        "city": "New Delhi",
+        "country": "India",
+        "start": 0,
+        "longitude": 77.229167,
+        "latitude": 28.612778,
+        "note": "Filmapia identifies India Gate for the Khoon Chala protest scene. No verified embeddable official upload or exact cut timestamp was captured.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "bajrangi-bhaijaan-bhar-do-jholi",
+    "movie": "Bajrangi Bhaijaan",
+    "year": 2015,
+    "songTitle": "Bhar Do Jholi Meri",
+    "actors": ["Salman Khan", "Harshaali Malhotra", "Adnan Sami"],
+    "overview": "The qawwali sequence was filmed inside the hilltop Aishmuqam shrine complex in Kashmir.",
+    "color": "#16A34A",
+    "videoId": "Dq6QTfilN-M",
+    "duration": 0,
+    "spotifyTrackId": "4HnAKKuVPxAHfHmHmQ5tTu",
+    "posterUrl": "",
+    "artUrl": "https://img.youtube.com/vi/Dq6QTfilN-M/hqdefault.jpg",
+    "sourceUrl": "https://www.deccanchronicle.com/150705/entertainment-bollywood/article/watch-heres-what-went-making-bhar-do-jholi-meri-bajrangi",
+    "sourceLabel": "Deccan Chronicle — behind the scenes of Bhar Do Jholi Meri",
+    "hotspots": [
+      {
+        "id": "bajrangi-aishmuqam-shrine",
+        "location": "Zain-ud-din Wali Shrine",
+        "neighborhood": "Aishmuqam",
+        "city": "Anantnag",
+        "country": "India",
+        "start": 0,
+        "longitude": 75.28161,
+        "latitude": 33.866122,
+        "note": "Reporting confirms the song was shot inside Aishmuqam Dargah. The point is based on a geotagged Wikimedia Commons shrine photograph and should be refined to a surveyed building centroid; exact cut timestamp is unverified.",
+        "confidence": "Visible landmark"
+      }
+    ]
+  },
+  {
+    "id": "queen-hungama-ho-gaya",
+    "movie": "Queen",
+    "year": 2014,
+    "songTitle": "Hungama Ho Gaya",
+    "actors": ["Kangana Ranaut", "Lisa Haydon"],
+    "overview": "Rani and Vijayalakshmi's nightclub sequence was filmed at Club NL in central Amsterdam.",
+    "color": "#A855F7",
+    "videoId": "",
+    "duration": 0,
+    "spotifyTrackId": "",
+    "posterUrl": "",
+    "artUrl": "",
+    "sourceUrl": "https://timesofindia.indiatimes.com/entertainment/events/mumbai/queen-creates-hungama-in-amsterdam/articleshow/31172473.cms",
+    "sourceLabel": "Times of India — Queen creates Hungama in Amsterdam",
+    "hotspots": [
+      {
+        "id": "queen-club-nl",
+        "location": "Club NL",
+        "neighborhood": "Burgwallen Nieuwe Zijde",
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "start": 0,
+        "longitude": 4.89094,
+        "latitude": 52.37211,
+        "note": "Club NL is identified as the nightclub used for the song. Map point matches the venue at Nieuwezijds Voorburgwal 169; no verified embeddable official upload or cut timestamp was captured.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  }
+]

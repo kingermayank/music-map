@@ -1,0 +1,63 @@
+[
+  {
+    "id": "senorita-zindagi-na-milegi-dobara",
+    "movie": "Zindagi Na Milegi Dobara",
+    "year": 2011,
+    "songTitle": "Senorita",
+    "actors": "Hrithik Roshan · Farhan Akhtar · Abhay Deol",
+    "overview": "The flamenco number turns the streets of Alájar into a shared performance between the three friends and local dancers.",
+    "posterUrl": "https://img.youtube.com/vi/yDv0WSgXJVg/hqdefault.jpg",
+    "artUrl": "https://img.youtube.com/vi/yDv0WSgXJVg/hqdefault.jpg",
+    "color": "#e45f46",
+    "videoId": "",
+    "youtubeUrl": "https://www.youtube.com/watch?v=yDv0WSgXJVg",
+    "duration": 0,
+    "spotifyTrackId": "",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/zindagi-na-milegi-dobara",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "senorita-alajar",
+        "location": "Alájar",
+        "neighborhood": "Huelva, Andalusia",
+        "city": "Alájar",
+        "country": "Spain",
+        "start": 0,
+        "longitude": -6.6652,
+        "latitude": 37.8746,
+        "note": "Filmapia identifies the town of Alájar in Huelva as the filming location for the song. The official T-Series upload is link-only because YouTube blocked it in the embedded-player audit.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  },
+  {
+    "id": "ik-junoon-zindagi-na-milegi-dobara",
+    "movie": "Zindagi Na Milegi Dobara",
+    "year": 2011,
+    "songTitle": "Ik Junoon (Paint It Red)",
+    "actors": "Hrithik Roshan · Katrina Kaif · Farhan Akhtar · Abhay Deol",
+    "overview": "The production recreated La Tomatina in Buñol for the film's exuberant paint-it-red sequence.",
+    "posterUrl": "https://img.youtube.com/vi/5PbWtDGOL8A/hqdefault.jpg",
+    "artUrl": "https://img.youtube.com/vi/5PbWtDGOL8A/hqdefault.jpg",
+    "color": "#ef3e7b",
+    "videoId": "5PbWtDGOL8A",
+    "duration": 207,
+    "spotifyTrackId": "",
+    "sourceUrl": "https://www.filmapia.com/where-is-it-shot/films/zindagi-na-milegi-dobara",
+    "sourceLabel": "Filmapia location guide",
+    "hotspots": [
+      {
+        "id": "ik-junoon-bunol",
+        "location": "Buñol",
+        "neighborhood": "Valencia",
+        "city": "Buñol",
+        "country": "Spain",
+        "start": 0,
+        "longitude": -0.7903,
+        "latitude": 39.4192,
+        "note": "Filmapia documents that the La Tomatina festival was recreated in Buñol for this song sequence.",
+        "confidence": "Confirmed landmark"
+      }
+    ]
+  }
+]
